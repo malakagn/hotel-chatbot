@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ hotel_name }} | Concierge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+
+    <div class="header">
+      <div class="monogram">{{ (hotel_name.split() | map('first') | join)[:2] }}</div>
+      <h1>{{ hotel_name }}</h1>
+      <p class="stars">&#9733; &#9733; &#9733; &#9733; &#9733;</p>
+      <p class="subtitle">Virtual Concierge</p>
+    </div>
+
+    <div id="chat-box">
+      <div class="message bot">Welcome to {{ hotel_name }}. It is a pleasure to assist you. How may I help you today?</div>
+    </div>
+
+    <div id="chips">
+      <button class="chip" data-message="What types of rooms do you have and how much are they?">Rooms &amp; prices</button>
+      <button class="chip" data-message="What services do you offer?">Services</button>
+      <button class="chip" data-message="I would like to book a room.">Book a room</button>
+      <button class="chip" data-message="I would like to cancel my booking.">Cancel a booking</button>
+    </div>
+
+    <form id="chat-form">
+      <input id="user-input" placeholder="Write your message..." autocomplete="off">
+      <button id="send-button">Send</button>
+    </form>
+
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
