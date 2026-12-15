@@ -1,6 +1,6 @@
 from chatbot import HOTEL_NAME, new_conversation, ask
 
-# this guest's conversation memory
+# this is the guest's conversation memory
 messages = new_conversation()
 
 print(f"Welcome to {HOTEL_NAME}! Type 'quit' to leave.\n")
