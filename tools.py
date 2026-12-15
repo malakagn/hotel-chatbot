@@ -61,7 +61,7 @@ TOOL_SCHEMAS = [
             },
         },
     },
-    # 3. room types and prices (no dates needed)
+    # 3. room types and prices 
     {
         "type": "function",
         "function": {
