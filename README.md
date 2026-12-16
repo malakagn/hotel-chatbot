@@ -4,6 +4,14 @@ A chatbot receptionist for the hotel Le Montclair, with a web interface.
 Guests can ask about rooms, prices and services, book a room, add paid
 services to their booking and cancel it.
 
+<p align="center">
+  <img src="docs/screenshot-main.png" width="90%" alt="The chat page: a booking, its services and the total">
+</p>
+
+<p align="center">
+  <a href="docs/screenshot-all.png">See all the test conversations</a>
+</p>
+
 ## Features
 
 - Search the rooms that are free between two dates, with the total price
@@ -38,6 +46,7 @@ Browser  ->  app.py  ->  chatbot.py  ->  Gemini (AI)
 | `database.py` | SQLite database: rooms, bookings, services |
 | `services.py` | Hotel services, prices and times |
 | `templates/`, `static/` | The web page (HTML, CSS, JavaScript) |
+| `test_hotel.py` | Automated tests |
 
 ## Setup
 
@@ -75,33 +84,30 @@ Terminal version:
 python main.py
 ```
 
-## Tests without the AI
+## Tests
+
+Automated tests (they need no internet and no AI, and use a temporary
+database):
+
+```bash
+python -m unittest -v
+```
+
+They check availability, booking, double booking, cancellation, services,
+prices, totals and error handling.
+
+There are also small scripts to try the features by hand:
 
 ```bash
 python try_availability.py
 python try_booking.py
 python try_cancel.py
-python try_services.py
 python try_info.py
 python check_bookings.py
 ```
 
-Most of these tests write bookings in `hotel.db`, so delete that file before
-and after running them.
-
-## Notes
-
-- It runs on my own computer only, in development mode.
-- The conversations are kept in the server's memory. Restarting the server
-  erases them, but the bookings stay in `hotel.db`.
-- The free Gemini quota is limited.
-
-## Technologies
-
-Python, Flask, SQLite, an OpenAI-compatible API (Google Gemini),
-python-dotenv, HTML, CSS, JavaScript
-
-Built step by step while learning, with AI assistance.
+These write bookings in `hotel.db`, so delete that file before and after
+running them.
 
 ## Limitations
 
@@ -116,3 +122,10 @@ Built step by step while learning, with AI assistance.
   check, not real authentication.
 - The AI can sometimes phrase things badly. The prices, dates and bookings come
   from the code, so they are reliable.
+
+## Technologies
+
+Python, Flask, SQLite, an OpenAI-compatible API (Google Gemini),
+python-dotenv, HTML, CSS, JavaScript
+
+Built step by step while learning, with AI assistance.
