@@ -1,4 +1,5 @@
 import json
+import sqlite3
 
 from database import (
     find_available_rooms,
@@ -9,6 +10,9 @@ from database import (
     get_booking,
 )
 from services import SERVICES, CHECK_IN_TIME, CHECK_OUT_TIME
+
+# the information needed to book a room (the AI must ask the guest for all of it)
+BOOKING_FIELDS = ["guest_name", "check_in", "check_out", "guests", "room_type"]
 
 # the paid services, taken from services.py (the free ones can't be ordered)
 PAID_SERVICES = [s["name"] for s in SERVICES if s["price"] > 0]
@@ -57,11 +61,12 @@ TOOL_SCHEMAS = [
                         "enum": ["Single", "Double", "Family", "Suite"],
                     },
                 },
-                "required": ["guest_name", "check_in", "check_out"],
+                # everything the bot must ask the guest before booking
+                "required": ["guest_name", "check_in", "check_out", "guests", "room_type"],
             },
         },
     },
-    # 3. room types and prices 
+    # 3. room types and prices (no dates needed)
     {
         "type": "function",
         "function": {
@@ -153,9 +158,14 @@ def run_tool(name, arguments_json):
         if name == "search_available_rooms":
             result = find_available_rooms(**arguments)
         elif name == "assign_room":
-            result = assign_room(**arguments)
-            # after a booking, also give the services, so the bot can present them
-            result["services"] = SERVICES
+            # refuse to book if something is missing, so the code never guesses
+            missing = [field for field in BOOKING_FIELDS if not arguments.get(field)]
+            if missing:
+                result = {"error": "Missing information: " + ", ".join(missing) + ". Ask the guest for it."}
+            else:
+                result = assign_room(**arguments)
+                # after a booking, also give the services, so the bot can present them
+                result["services"] = SERVICES
         elif name == "cancel_booking":
             result = cancel_booking(**arguments)
         elif name == "add_service":
@@ -175,5 +185,8 @@ def run_tool(name, arguments_json):
 
     except (ValueError, TypeError) as error:
         result = {"error": str(error)}
+    except sqlite3.Error:
+        # a problem with the database itself (file locked, table missing...)
+        result = {"error": "The database is not available right now. Please try again."}
 
     return json.dumps(result)
