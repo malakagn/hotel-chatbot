@@ -102,3 +102,17 @@ Python, Flask, SQLite, an OpenAI-compatible API (Google Gemini),
 python-dotenv, HTML, CSS, JavaScript
 
 Built step by step while learning, with AI assistance.
+
+## Limitations
+
+- It runs locally in development mode (Flask `debug=True`). It is not ready for
+  a public website: there is no login and no limit on how many messages a visitor
+  can send, and each message uses the Gemini quota.
+- The conversations are kept in the server's memory. Restarting the server
+  erases them (the bookings stay in `hotel.db`).
+- One room per booking, and the room is picked automatically (the cheapest one
+  that fits). There is no payment and no email confirmation.
+- Cancelling needs the booking number and the guest's name. It is a simple
+  check, not real authentication.
+- The AI can sometimes phrase things badly. The prices, dates and bookings come
+  from the code, so they are reliable.
